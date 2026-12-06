@@ -39,7 +39,7 @@ for (const file of files) {
 
 const meta = JSON.parse(read(GLib.build_filenamev([root, 'metadata.json'])));
 ok(meta.uuid === 'm3e-motion@maximeallanic.github.io', 'metadata: uuid');
-ok(JSON.stringify(meta['shell-version']) === '["50"]', 'metadata: shell-version');
+ok(JSON.stringify(meta['shell-version']) === '["51"]', 'metadata: shell-version');
 ok(typeof meta.url === 'string' && meta.url.startsWith('https://github.com/'), 'metadata: url');
 ok(meta['gettext-domain'] === 'm3e-motion', 'metadata: gettext-domain');
 ok(!('session-modes' in meta) || !meta['session-modes'].includes('unlock-dialog'), 'metadata: no unlock-dialog');

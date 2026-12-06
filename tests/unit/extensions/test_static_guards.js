@@ -34,7 +34,7 @@ for (const uuid of UUIDS) {
     const meta = JSON.parse(read(GLib.build_filenamev([dir, 'metadata.json'])));
     ok(meta.uuid === uuid, `${uuid}: metadata uuid matches directory`);
     ok(meta.name && meta.description && meta.url?.startsWith('https://github.com/'), `${uuid}: name, description, url`);
-    ok(JSON.stringify(meta['shell-version']) === '["50"]', `${uuid}: shell-version is ["50"]`);
+    ok(JSON.stringify(meta['shell-version']) === '["51"]', `${uuid}: shell-version is ["51"]`);
     ok(!('session-modes' in meta), `${uuid}: session-modes omitted (user only)`);
     ok(Number.isInteger(meta.version) && meta['version-name'], `${uuid}: version and version-name`);
 

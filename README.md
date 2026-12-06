@@ -88,11 +88,11 @@ The folders are `~/.local/share/gnome-shell/extensions/<uuid>`. Every extension 
 
 | | Status |
 |---|---|
-| GNOME Shell 51 (stock, no patched package) | The three extensions load and stay active in a headless stock Shell 51.0 (Debian testing container, see [Development](#development-and-tests)). The animations themselves were judged by the author on his own desktop and by the nested-shell bench |
+| GNOME Shell 51 (stock, no patched package) | The three extensions load and stay active in a headless stock Shell 51.0 (Debian testing container, see [Development](#development-and-tests)). Not verified here: the animations themselves on 51. The nested-shell bench (`tests/bench`) was not re-run on 51: it needs a GPU, because software rendering turns the Shell's animations off. The author runs a larger private version of this code on his own GNOME 51 desktop |
 | GNOME Shell 50 and older | Use release 0.1.0 (Shell 50). 0.2.0 declares Shell 51 only: `Shell.GLSLEffect` was removed in 51 and the rounded-corner effect now uses `Clutter.ShaderEffect` |
 | Debian, Ubuntu, Fedora, Arch | The distribution does not matter as long as the Shell is 51 (check with `gnome-shell --version`); only Debian testing was run |
-| Wayland | Run for real. X11: untested |
-| Real displays, fractional scales, long sessions | Verified on the author's laptop only |
+| Wayland | Headless Wayland Shell. X11: untested |
+| Real displays, fractional scales, long sessions | Not verified for this release |
 
 ### Needs a patched package
 

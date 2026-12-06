@@ -90,11 +90,11 @@ dans `disable()`.
 
 | | État |
 |---|---|
-| GNOME Shell 51 (d'origine, aucun paquet modifié) | Les trois extensions se chargent et restent actives dans un Shell 51.0 d'origine sans écran (conteneur Debian testing, voir [Développement](#developpement-et-tests)). Les animations elles-mêmes ont été jugées par l'auteur sur son bureau et par le banc imbriqué |
+| GNOME Shell 51 (d'origine, aucun paquet modifié) | Les trois extensions se chargent et restent actives dans un Shell 51.0 d'origine sans écran (conteneur Debian testing, voir [Développement](#developpement-et-tests)). Non vérifié ici : les animations elles-mêmes en 51. Le banc à Shell imbriqué (`tests/bench`) n'a pas été rejoué en 51 : il demande un GPU, car le rendu logiciel coupe les animations du Shell. L'auteur utilise une version privée plus large de ce code sur son bureau GNOME 51 |
 | GNOME Shell 50 et avant | Utilisez la version 0.1.0 (Shell 50). La 0.2.0 ne déclare que le Shell 51 : `Shell.GLSLEffect` a disparu en 51 et l'effet de coins arrondis utilise `Clutter.ShaderEffect` |
 | Debian, Ubuntu, Fedora, Arch | La distribution importe peu tant que le Shell est en 51 (`gnome-shell --version`) ; seule Debian testing a été essayée |
-| Wayland | Essayé en vrai. X11 : non testé |
-| Vrais écrans, échelles fractionnaires, longues sessions | Vérifié sur l'ordinateur de l'auteur seulement |
+| Wayland | Shell Wayland sans écran. X11 : non testé |
+| Vrais écrans, échelles fractionnaires, longues sessions | Non vérifié pour cette version |
 
 ### Demande un paquet modifié
 

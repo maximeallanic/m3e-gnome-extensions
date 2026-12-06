@@ -52,6 +52,6 @@ MSG
 # Run from a file (clone or release): use the scripts next to it. Through a pipe there is no file: bootstrap.
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "${BASH_SOURCE[0]}" ]; then
     here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
-    exec "$here/scripts/install.sh" "$@"
+    if [ -x "$here/scripts/install.sh" ]; then exec "$here/scripts/install.sh" "$@"; fi
 fi
 bootstrap "$@"
