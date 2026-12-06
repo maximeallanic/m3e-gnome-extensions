@@ -10,15 +10,6 @@ Trois extensions GNOME Shell qui font bouger le Shell comme Android : animations
 par des ressorts, interrupteurs, curseurs et menus M3E, et une barre d'état façon Android. Elles tournent sur un
 GNOME Shell 51 d'origine.
 
-<p align="center">
-  <img src="docs/media/hero.png" width="880" alt="GNOME Shell 51 avec le thème m3e-gnome et les trois extensions : barre d'état façon Android, panneau de réglages rapides et vue d'ensemble">
-</p>
-
-<p align="center">
-  <img src="docs/media/motion.webp" width="720" alt="Courte vidéo du mouvement : ouverture d'une fenêtre depuis son icône, vue d'ensemble, tuile des réglages rapides qui se déforme, bannière de notification">
-  <br><sub>Le mouvement, en quelques secondes. Physique de ressort tirée des jetons de mouvement Material 3 Expressive.</sub>
-</p>
-
 Ce sont les compagnons du thème [m3e-gnome](https://github.com/maximeallanic/m3e-gnome) : le thème habille le Shell et
 GTK, ces extensions le font bouger et dessinent ce que le CSS ne sait pas faire.
 

@@ -9,15 +9,6 @@ English | [Francais](README.fr.md)
 Three GNOME Shell extensions that make the Shell move like Android: spring-driven Material 3 Expressive (M3E)
 animations, M3E switches, sliders and menus, and an Android-style status bar. They run on a stock GNOME Shell 51.
 
-<p align="center">
-  <img src="docs/media/hero.png" width="880" alt="GNOME Shell 51 with the m3e-gnome theme and the three extensions: Android-style status bar, quick settings panel and overview">
-</p>
-
-<p align="center">
-  <img src="docs/media/motion.webp" width="720" alt="Short recording of the motion: a window opening from its icon, the overview, a quick settings tile morph and a notification banner">
-  <br><sub>The motion, in a few seconds. Spring physics from the Material 3 Expressive motion tokens.</sub>
-</p>
-
 They are the companions of the [m3e-gnome](https://github.com/maximeallanic/m3e-gnome) theme: the theme styles the
 Shell and GTK, these extensions make it move and draw what CSS cannot.
 
