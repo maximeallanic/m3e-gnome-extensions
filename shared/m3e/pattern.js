@@ -70,7 +70,7 @@ const typeName = base => `${base}_${import.meta.url.replace(/[^A-Za-z0-9]/g, '_'
 
 // Render-less effect carrying the master travel; every write notifies the pattern.
 const PatternDriver = GObject.registerClass({GTypeName: typeName('M3ePatternDriver')},
-class PatternDriver extends Clutter.Effect {
+class extends Clutter.Effect {
     get travel() {
         return this._travel ?? 0;
     }

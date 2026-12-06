@@ -21,6 +21,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx eslint .
+      - name: The one-line install pin is empty or well formed
+        run: scripts/release.sh --lint
 
   shellcheck:
     name: ShellCheck
@@ -33,7 +35,7 @@ jobs:
   test:
     name: Unit tests and static checks
     runs-on: ubuntu-latest
-    # The extensions target GNOME Shell 50: Ubuntu 24.04's gjs and mutter are too old for the tests.
+    # The extensions target GNOME Shell 51: Ubuntu 24.04's gjs and mutter are too old for the tests.
     container: debian:testing
     steps:
       - name: Install GJS, the mutter typelibs and gettext

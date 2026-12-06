@@ -29,7 +29,7 @@ for (const file of files) {
     ok(!/[àâçéèêëîïôùûüÿœÀÉÈ]/.test(text.replace(/Björn/g, '')), `${name}: no accented Latin letters (English only)`);
     ok(!/\bprint\(|logError\(/.test(text), `${name}: logs through console.error`);
     ok(!/margin[a-z-]*\s*:\s*-/.test(text), `${name}: no negative margin in inline styles`);
-    ok(!/\/home\/|mallanic|m3e-widgets/.test(text), `${name}: no personal path or retired extension`);
+    ok(!/\/home\/|m[a]llanic|m3e-widgets/.test(text), `${name}: no personal path or retired extension`);
     ok(!/GLib\.file_get_contents|Gio\.Subprocess|GLib\.spawn/.test(text), `${name}: no sync IO or subprocess`);
     const enables = (text.match(/^export function enable\(/gm) ?? []).length;
     const disables = (text.match(/^export function disable\(/gm) ?? []).length;

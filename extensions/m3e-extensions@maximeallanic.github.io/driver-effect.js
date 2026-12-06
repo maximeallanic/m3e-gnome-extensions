@@ -8,7 +8,7 @@ import GObject from 'gi://GObject';
 
 // GTypeName specific to this extension: two extensions registering the same type name make the second one fail.
 export const DriverEffect = GObject.registerClass({GTypeName: 'M3eExtensionsDriverEffect'},
-class DriverEffect extends Clutter.Effect {
+class extends Clutter.Effect {
     _init(read, write) {
         super._init();
         this._read = read;

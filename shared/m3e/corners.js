@@ -1,7 +1,7 @@
 // Animatable rounded corners for any actor (spec §6): St cannot animate `border-radius`, and a window
 // has no CSS style.
 //
-//   RoundedCorners : Shell.GLSLEffect, GObject properties (all animatable through
+//   RoundedCorners : Clutter.ShaderEffect (Shell.GLSLEffect up to GNOME Shell 50), GObject properties (all animatable through
 //                    animate(actor, {'@effects.m3e-corners.<prop>': v})):
 //     radius                     double, logical px;
 //     left, top                  double, local logical px: corner of the clip area;
@@ -44,9 +44,9 @@
 // the actor's own scale (scale_x / scale_y): local radius = radius / scale, per axis. The container
 // transform uses it: the content is shrunk there, but the container keeps its visible radius.
 
+import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import GObject from 'gi://GObject';
-import Shell from 'gi://Shell';
 
 export const CORNERS_EFFECT_NAME = 'm3e-corners';
 
@@ -134,18 +134,37 @@ function property(klass, name, defaultValue) {
     });
 }
 
-class RoundedCornersBase extends Shell.GLSLEffect {
+// Sets a uniform only when its value changed since the last paint of this effect: a ClutterShaderEffect keeps the
+// uniforms it was given and uploads them at every paint. `values` is kept by reference: pass a fresh array.
+function setUniform(effect, name, values) {
+    const memo = effect._uniforms ??= new Map();
+    const before = memo.get(name);
+    if (before && before.length === values.length && before.every((v, i) => v === values[i]))
+        return;
+    memo.set(name, values);
+    effect.set_uniform_float(name, values.length, values);
+}
+
+// GNOME Shell 51 removed Shell.GLSLEffect; Clutter.ShaderEffect replaces it. The snippet is built once per class and
+// added to the off-screen pipeline: CODE runs after the default fragment code, as the former add_glsl_snippet(..., false)
+// did. Uniforms are set by name before chaining up in paint_target, which uploads them.
+class RoundedCornersBase extends Clutter.ShaderEffect {
     _init(params = {}) {
         super._init(params);
-        this._textureLocation = this.get_uniform_location('m3e_texture');
-        this._startLocation = this.get_uniform_location('m3e_start');
-        this._boxLocation = this.get_uniform_location('m3e_box');
-        this._radiusLocation = this.get_uniform_location('m3e_radius');
         this._lastPaint = null;
     }
 
-    vfunc_build_pipeline() {
-        this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT, DECLARATIONS, CODE, false);
+    vfunc_get_static_snippet() {
+        return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, DECLARATIONS, CODE);
+    }
+
+    // An actor with nothing to paint (a panel unrolling from height 0) is not redirected off-screen: mutter would ask
+    // Cogl for a 0-pixel framebuffer. The effect is skipped for that frame only.
+    vfunc_pre_paint(node, paintContext) {
+        const volume = this.get_actor()?.get_paint_volume();
+        if (!volume || volume.get_width() * volume.get_height() <= 0)
+            return false;
+        return super.vfunc_pre_paint(node, paintContext);
     }
 
     // Effective clip area (local logical px).
@@ -174,10 +193,10 @@ class RoundedCornersBase extends Shell.GLSLEffect {
             const start = [(z.x - box.x) * scale, (z.y - box.y) * scale];
             const size = [z.w * scale, z.h * scale];
             const radius = [rx * scale, ry * scale];
-            this.set_uniform_float(this._textureLocation, 2, [tw, th]);
-            this.set_uniform_float(this._startLocation, 2, start);
-            this.set_uniform_float(this._boxLocation, 2, size);
-            this.set_uniform_float(this._radiusLocation, 2, radius);
+            setUniform(this, 'm3e_texture', [tw, th]);
+            setUniform(this, 'm3e_start', start);
+            setUniform(this, 'm3e_box', size);
+            setUniform(this, 'm3e_radius', radius);
             // Cheap per-paint record for the bench (primitives and the small arrays above, already built).
             this._lastPaint = {frame: (this._lastPaint?.frame ?? 0) + 1, texture: [tw, th], start,
                 box: size, textureRadius: radius, scale, radius: this.radius,

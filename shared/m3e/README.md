@@ -14,7 +14,7 @@ and `tokens.js` import nothing from GI and are unit-tested headless.
 | `curve.js` | Pure fixed-duration cubic curves (Android `PathInterpolator`) |
 | `track.js` | One animated property of one actor (a `Clutter.Timeline` writing every frame) |
 | `animate.js` | Registry + `Animation` + public API (`animate`, `release`, `stopAll`…) |
-| `corners.js` | `RoundedCorners` `Shell.GLSLEffect` (animatable corner radius and clip rectangle) |
+| `corners.js` | `RoundedCorners` `Clutter.ShaderEffect` (animatable corner radius and clip rectangle) |
 | `pattern.js` | Common machinery of transition patterns (master travel, windows, take-over) |
 | `container.js` | Container transform (+ Android app-launch variant) |
 | `patterns.js` | Entry point of the pattern catalogue: shared axis, fade through, fade, morph corners, re-exports |
@@ -97,7 +97,7 @@ isCurve(motion) → boolean
 corners(actor) → RoundedCorners         // named effect 'm3e-corners', added if missing
 CORNERS_EFFECT_NAME = 'm3e-corners'
 expectedTexture(actor) → [w, h]         // size Mutter will give the off-screen texture (was texturePrevue)
-class RoundedCorners extends Shell.GLSLEffect
+class RoundedCorners extends Clutter.ShaderEffect
 ```
 
 `RoundedCorners` GObject properties (all animatable as `'@effects.m3e-corners.<prop>'`): `radius`, `left`,

@@ -18,7 +18,7 @@ export const setSlowdown = factor => {
 export async function waitUntil(predicate, timeoutMs) {
     const t0 = GLib.get_monotonic_time();
     for (;;) {
-        let value = null;
+        let value;
         try {
             value = predicate();
         } catch {

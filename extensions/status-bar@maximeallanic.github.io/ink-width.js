@@ -18,8 +18,8 @@ import {parseInkShare} from './ink-parse.js';
 
 export const NAME = 'ink-width';
 
-const InkWidthLayout = GObject.registerClass(
-class InkWidthLayout extends Clutter.LayoutManager {
+const InkWidthLayout = GObject.registerClass({GTypeName: 'M3eStatusBarInkWidthLayout'},
+class extends Clutter.LayoutManager {
     _init(share) {
         super._init();
         this.share = share;

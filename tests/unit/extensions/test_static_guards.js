@@ -48,7 +48,7 @@ for (const uuid of UUIDS) {
         ok(!/\bprint(err)?\(/.test(text), `${n}: no print()`);
         ok(!/\blogError\(/.test(text), `${n}: no logError()`);
         ok(!/[àâçéèêëîïôùûüÿœÀÉÈÊ]/.test(text), `${n}: no accented (non-English) text`);
-        ok(!/\/home\/|~\/|\bmallanic\b/.test(text.replace(/\/\/.*$/gm, '')), `${n}: no hardcoded home path or owner name`);
+        ok(!/\/home\/|~\/|\bm[a]llanic\b/.test(text.replace(/\/\/.*$/gm, '')), `${n}: no hardcoded home path or owner name`);
         ok(!/Mainloop|ByteArray|imports\./.test(text), `${n}: no deprecated modules`);
         ok(!/Gio\.Subprocess|GLib\.spawn/.test(text), `${n}: no subprocess`);
         ok(!/GLib\.file_get_contents/.test(text), `${n}: no synchronous file read`);

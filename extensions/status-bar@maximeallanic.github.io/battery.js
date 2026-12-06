@@ -45,8 +45,8 @@ function boltSvg(stroke) {
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${BOLT_VIEW}"><path ${style} d="${BOLT}"/></svg>`));
 }
 
-const Battery = GObject.registerClass(
-class Battery extends St.DrawingArea {
+const Battery = GObject.registerClass({GTypeName: 'M3eStatusBarBattery'},
+class extends St.DrawingArea {
     _init() {
         super._init({style_class: 'status-bar-battery', y_align: Clutter.ActorAlign.CENTER});
         this._percentage = 0;

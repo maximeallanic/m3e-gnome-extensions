@@ -93,7 +93,7 @@ export function iconRadius(rect, app = null) {
     const a = global.stage.get_actor_at_pos(Clutter.PickMode.ALL,
         Math.round(rect.x + rect.width / 2), Math.round(rect.y + rect.height / 2));
     for (let p = a, n = 0; p && n < DEPTH; p = p.get_parent(), n++) {
-        let isIcon = false;
+        let isIcon;
         try {
             isIcon = p.app !== undefined && (app === null || p.app === app);
         } catch {

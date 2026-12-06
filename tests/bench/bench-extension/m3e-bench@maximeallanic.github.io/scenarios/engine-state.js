@@ -4,7 +4,6 @@ import Clutter from 'gi://Clutter';
 import Cogl from 'gi://Cogl';
 import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
-import Shell from 'gi://Shell';
 import St from 'gi://St';
 
 import {wait, waitUntil} from '../tools.js';
@@ -12,28 +11,15 @@ import {engine, newActor, withSetting} from './engine-model.js';
 
 const glslErrors = [];
 
-// Trivial GLSL effect with a float uniform (checks the Shell.GLSLEffect API).
+// Trivial shader effect with a float uniform (checks the Clutter.ShaderEffect API, which replaced Shell.GLSLEffect in 51).
 const ProbeEffect = GObject.registerClass(
-class M3eBenchProbeEffect extends Shell.GLSLEffect {
-    vfunc_build_pipeline() {
-        // An exception in a vfunc is only logged: we keep it.
-        try {
-            this.add_glsl_snippet(Cogl.SnippetHook.FRAGMENT,
-                'uniform float m3e_gain;',
-                'cogl_color_out.rgb *= m3e_gain;',
-                false);
-        } catch (e) {
-            glslErrors.push(`${e}`);
-        }
-    }
-
-    _init() {
-        super._init();
-        this._location = this.get_uniform_location('m3e_gain');
+class M3eBenchProbeEffect extends Clutter.ShaderEffect {
+    vfunc_get_static_snippet() {
+        return Cogl.Snippet.new(Cogl.SnippetHook.FRAGMENT, 'uniform float m3e_gain;', 'cogl_color_out.rgb *= m3e_gain;');
     }
 
     setGain(v) {
-        this.set_uniform_float(this._location, 1, [v]);
+        this.set_uniform_float('m3e_gain', 1, [v]);
     }
 });
 
@@ -214,7 +200,7 @@ export const engineStateScenarios = {
         actor.destroy();
 
         const interval = new Clutter.Interval({value_type: GObject.TYPE_FLOAT, initial: 0, final: 100});
-        let compute12 = null;
+        let compute12;
         try {
             compute12 = interval.compute(1.2);
         } catch (e) {
@@ -225,7 +211,7 @@ export const engineStateScenarios = {
             frames: samples.length, samples: samples.filter((_, i) => i % 6 === 0).slice(0, 12)}};
     },
 
-    // Shell.GLSLEffect: creation, uniform, 5 frames without exception.
+    // Clutter.ShaderEffect: creation, uniform, 5 frames without exception.
     glsl: async scene => {
         const actor = new St.Widget({width: 40, height: 40, style: 'background-color: red;'});
         scene.container.add_child(actor);
