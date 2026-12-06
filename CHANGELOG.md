@@ -6,6 +6,28 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-06
+
+Runs on a stock GNOME Shell 51 (no patched Shell, Mutter or GTK). Pre-release.
+
+### Changed
+
+- **GNOME Shell 51 only.** Every `metadata.json` declares `"shell-version": ["51"]`; 0.1.0 stays the release for Shell 50.
+- The rounded-corner effect (`shared/m3e/corners.js`) is a `Clutter.ShaderEffect`: GNOME Shell 51 removed
+  `Shell.GLSLEffect`, so on 51 the module failed to load and every window animation that clips its corners with it.
+  The effect skips frames of an actor that has nothing to paint, and sets a uniform only when it changed.
+- GType names of the status-bar battery, its ink-width layout and the extension driver effect are set explicitly, which
+  also fixes ESLint 10's `no-shadow` failures on the class expressions (the error that failed the Dependabot update).
+- Development dependencies: ESLint 10.
+
+### Added
+
+- One-line install: `install.sh` downloads the release tarball pinned in the script (`RELEASE_VERSION`,
+  `RELEASE_SHA256`, written by `scripts/release.sh --pin VERSION` after the release is published), checks its SHA-256 and
+  runs `scripts/install.sh`. `scripts/release.sh --lint` (also run by CI) checks the pin.
+- `README.fr.md`, a compatibility section that says what runs on stock packages and what the theme styles without
+  extension code yet.
+
 ### Fixed
 
 - Overview search: the matched terms of list results were drawn in bold, because the Shell wraps them in `<b>`

@@ -1,7 +1,7 @@
 ## Tested on
 
-- Debian (testing) with GNOME Shell 50.5, on the author's machine, plus headless unit tests and nested-shell
-  runs. Nothing else has been tried: other distributions, GNOME versions and X11 are untested.
+- A stock GNOME Shell 51.0 (Debian testing container): the three extensions load and stay active; headless unit tests.
+  On the author's machine (Debian, GNOME Shell 51, Wayland) for the animations. Other distributions and X11 are untested.
 - The `.deb` was checked by unpacking it and comparing it with the user-level install, not by installing it with
   `dpkg` on a live system.
 
