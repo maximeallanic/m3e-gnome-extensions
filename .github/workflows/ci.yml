@@ -42,7 +42,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates git gjs gir1.2-girepository-3.0 \
-              gir1.2-mutter-18 gnome-shell gettext python3
+              gir1.2-mutter-51 gnome-shell gettext python3
       - uses: actions/checkout@v4
       - name: Generated files are up to date
         run: python3 tools/generate.py --check
