@@ -28,6 +28,10 @@ first="$(basename "$(find "$root/extensions" -mindepth 1 -maxdepth 1 -type d | s
 [[ ! -e "$tmp/ext2/$first" ]] || fail "uninstall left $first"
 echo "ok - install by name and uninstall"
 
+if ! command -v curl >/dev/null; then
+    echo "ok - one-line install: skipped (curl not installed)"
+    echo "1..3"; exit 0
+fi
 # The one-line installer: a tarball of this tree pinned by its SHA-256 installs; a wrong pin refuses to run.
 rel="$tmp/rel"; mkdir -p "$rel/v9.9.9"
 tar -czf "$rel/v9.9.9/m3e-gnome-extensions-9.9.9.tar.gz" -C "$root/.." --transform 's#^[^/]*#m3e-gnome-extensions-9.9.9#' \
