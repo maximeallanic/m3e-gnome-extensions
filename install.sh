@@ -12,8 +12,8 @@
 set -euo pipefail
 
 # Release this script installs when run through a pipe. Written by scripts/release.sh --pin, never by hand.
-RELEASE_VERSION=""
-RELEASE_SHA256=""
+RELEASE_VERSION="0.2.0"
+RELEASE_SHA256="2599d3eef80e4f231a70f568c4b3922f298bab31f48335e975e9abe13b6565f0"
 
 bootstrap() {
     local base=${M3E_EXT_RELEASE_BASE_URL:-https://github.com/maximeallanic/m3e-gnome-extensions/releases/download}
