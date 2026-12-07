@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-06
+## [0.2.0] - 2026-12-07
 
 Runs on a stock GNOME Shell 51 (no patched Shell, Mutter or GTK). Pre-release.
 
@@ -22,6 +22,9 @@ Runs on a stock GNOME Shell 51 (no patched Shell, Mutter or GTK). Pre-release.
 
 ### Added
 
+- Hero image, a motion film and a social preview image in `docs/media`, captured on a stock Shell 51.
+- Default height and low colour of the status-bar battery pill in the extension's own stylesheet; on a Shell without the
+  m3e-gnome theme the pill had a height of zero.
 - One-line install: `install.sh` downloads the release tarball pinned in the script (`RELEASE_VERSION`,
   `RELEASE_SHA256`, written by `scripts/release.sh --pin VERSION` after the release is published), checks its SHA-256 and
   runs `scripts/install.sh`. `scripts/release.sh --lint` (also run by CI) checks the pin.
