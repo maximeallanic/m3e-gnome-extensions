@@ -11,11 +11,11 @@ par des ressorts, interrupteurs, curseurs et menus M3E, et une barre d'état fa�
 GNOME Shell 51 d'origine.
 
 <p align="center">
-  <img src="docs/media/hero.png" width="880" alt="GNOME Shell 51 avec le thème m3e-gnome et les trois extensions : barre d'état façon Android, panneau de réglages rapides et vue d'ensemble">
+  <img src="docs/media/hero.png" width="880" alt="GNOME Shell 51 avec le thème m3e-gnome et les trois extensions : barre d'état façon Android et panneau de réglages rapides">
 </p>
 
 <p align="center">
-  <img src="docs/media/motion.webp" width="720" alt="Courte vidéo du mouvement : ouverture d'une fenêtre depuis son icône, vue d'ensemble, tuile des réglages rapides qui se déforme, bannière de notification">
+  <a href="docs/media/motion.mp4"><img src="docs/media/motion.webp" width="720" alt="Courte vidéo du mouvement : vue d'ensemble et grille d'applications, ouverture et fermeture d'une fenêtre, tuile des réglages rapides qui se déforme, interrupteur d'un menu, bannière de notification et Alt+Tab"></a>
   <br><sub>Le mouvement, en quelques secondes. Physique de ressort tirée des jetons de mouvement Material 3 Expressive.</sub>
 </p>
 

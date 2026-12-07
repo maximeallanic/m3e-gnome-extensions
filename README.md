@@ -10,11 +10,11 @@ Three GNOME Shell extensions that make the Shell move like Android: spring-drive
 animations, M3E switches, sliders and menus, and an Android-style status bar. They run on a stock GNOME Shell 51.
 
 <p align="center">
-  <img src="docs/media/hero.png" width="880" alt="GNOME Shell 51 with the m3e-gnome theme and the three extensions: Android-style status bar, quick settings panel and overview">
+  <img src="docs/media/hero.png" width="880" alt="GNOME Shell 51 with the m3e-gnome theme and the three extensions: Android-style status bar and quick settings panel">
 </p>
 
 <p align="center">
-  <img src="docs/media/motion.webp" width="720" alt="Short recording of the motion: a window opening from its icon, the overview, a quick settings tile morph and a notification banner">
+  <a href="docs/media/motion.mp4"><img src="docs/media/motion.webp" width="720" alt="Short recording of the motion: overview and app grid, a window opening and closing, a quick settings tile morph, a popup menu switch, a notification banner and Alt+Tab"></a>
   <br><sub>The motion, in a few seconds. Spring physics from the Material 3 Expressive motion tokens.</sub>
 </p>
 
